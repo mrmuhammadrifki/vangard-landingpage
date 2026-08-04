@@ -49,8 +49,8 @@ export async function Schedule() {
         <Reveal>
           <SectionHeading
             eyebrow="Jadwal & Event"
-            title="Jadwal Latihan Rutin Vangard"
-            description="Datang langsung ke lokasi latihan sesuai jadwal, atau ikuti event komunitas bulanan."
+            title="Latihan Rutin dan Event Komunitas"
+            description="Datang ke sesi latihan rutin, ikut event komunitas, kenalan dengan anggota baru, dan nikmati serunya berkembang bersama."
           />
         </Reveal>
         <div className="mx-auto grid max-w-5xl gap-5 sm:grid-cols-2">

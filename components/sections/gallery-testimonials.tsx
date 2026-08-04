@@ -39,8 +39,8 @@ export async function GalleryTestimonials() {
           <Reveal>
             <SectionHeading
               eyebrow="Galeri"
-              title="Momen Latihan Komunitas Vangard"
-              description="Sepenggal cerita dari lapangan — latihan bareng, spot favorit, dan energi komunitas Vangard."
+              title="Cerita dari Setiap Sesi Latihan"
+              description="Lihat momen-momen terbaik Vangard, mulai dari latihan rutin, event komunitas, hingga pencapaian setiap anggota."
             />
           </Reveal>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:auto-rows-[9rem] sm:gap-4 lg:auto-rows-[11rem]">
@@ -58,6 +58,7 @@ export async function GalleryTestimonials() {
                   alt={`Kegiatan komunitas Vangard ${i + 1}`}
                   fill
                   quality={95}
+                  unoptimized={src.startsWith("http")}
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 50vw"
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
                 />
@@ -74,8 +75,8 @@ export async function GalleryTestimonials() {
           <Reveal>
             <SectionHeading
               eyebrow="Testimoni"
-              title="Kata Mereka Tentang Vangard"
-              description="Cerita nyata dari anggota yang sudah menjadikan Vangard bagian dari rutinitas mereka."
+              title="Cerita Mereka yang Bertumbuh Bersama Vangard"
+              description="Dengar pengalaman para anggota yang menemukan teman latihan, membangun konsistensi, dan berkembang bersama komunitas."
             />
           </Reveal>
           <div className="grid gap-6 sm:grid-cols-3">

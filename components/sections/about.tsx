@@ -20,8 +20,8 @@ export async function About() {
         <Reveal>
           <SectionHeading
             eyebrow="Tentang Kami"
-            title="Komunitas Street Workout Asli Banyumas"
-            description="Vangard lahir dari semangat anak-anak Banyumas yang ingin membangun tubuh dan komunitas lewat calisthenics — tanpa gym, tanpa alat mahal, cukup modal semangat dan pull-up bar terdekat."
+            title="Komunitas Calisthenics Banyumas"
+            description="Vangard hadir sebagai tempat berkumpulnya pecinta calisthenics di Banyumas. Siapa pun bisa mulai latihan, berkembang bersama, dan saling mendukung dalam setiap progres. Karena di Vangard, yang paling penting bukan alatnya, tapi kemauan untuk terus bertumbuh."
           />
         </Reveal>
         <div className="grid gap-6 sm:grid-cols-3">

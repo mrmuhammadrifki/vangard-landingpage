@@ -2,22 +2,22 @@ export const appFeatures = [
   {
     title: "Panduan Latihan",
     description:
-      "Ratusan gerakan calisthenics dari level pemula sampai advanced, lengkap dengan instruksi.",
+      "Pelajari gerakan calisthenics dari level pemula hingga advanced dengan panduan yang mudah dipahami dan diikuti.",
   },
   {
-    title: "Pelacakan Lokasi Spot",
+    title: "Pelacakan Spot Latihan",
     description:
-      "Temukan spot latihan terdekat di Banyumas lengkap dengan fasilitas dan rute navigasi.",
+      "Cari spot calisthenics di Banyumas lengkap dengan fasilitas, foto, dan petunjuk lokasi.",
   },
   {
     title: "Progress Tracking",
     description:
-      "Catat progres latihanmu dan lihat perkembangan lewat grafik yang mudah dipahami.",
+      "Catat setiap latihan dan lihat perkembanganmu dari waktu ke waktu dengan visual yang mudah dipahami.",
   },
   {
     title: "Forum Komunitas",
     description:
-      "Diskusi, berbagi tips, dan terhubung dengan sesama anggota Vangard.",
+      "Diskusi, berbagi pengalaman, cari partner latihan, dan saling menyemangati untuk terus berkembang.",
   },
 ] as const;
 

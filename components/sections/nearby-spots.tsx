@@ -27,11 +27,11 @@ export async function NearbySpots() {
         <Reveal>
           <SectionHeading
             eyebrow="Spot Latihan"
-            title="Spot Calisthenics Populer di Banyumas"
-            description="Beberapa titik latihan favorit anggota Vangard. Lihat daftar lengkap dan navigasi langsung lewat aplikasi."
+            title="Spot Calisthenics Favorit di Banyumas"
+            description="Temukan berbagai spot latihan yang sering digunakan komunitas Vangard. Pilih lokasi terdekat dan mulai latihan bersama."
           />
         </Reveal>
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 lg:grid-cols-3">
           {items.map((spot, index) => (
             <Reveal key={spot.id} delay={index * 120} className="h-full">
             <Card className="flex h-full flex-col overflow-hidden">
@@ -41,17 +41,18 @@ export async function NearbySpots() {
                 width={480}
                 height={280}
                 quality={95}
+                unoptimized={spot.imageUrl.startsWith("http")}
                 sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                className="h-52 w-full object-cover"
+                className="h-40 w-full object-cover sm:h-52"
               />
-              <div className="flex flex-1 flex-col p-6">
-                <p className="truncate font-semibold text-ink">{spot.name}</p>
-                <p className="mt-1 flex items-center gap-1.5 text-sm text-muted">
-                  <MapPin className="h-3.5 w-3.5 shrink-0" />
-                  <span className="truncate">{spot.address}</span>
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+                <p className="font-semibold text-ink sm:truncate">{spot.name}</p>
+                <p className="mt-1 flex items-start gap-1.5 text-sm text-muted sm:items-center">
+                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 sm:mt-0" />
+                  <span className="sm:truncate">{spot.address}</span>
                 </p>
                 {"description" in spot && spot.description && (
-                  <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-muted">
+                  <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted sm:line-clamp-2">
                     {spot.description}
                   </p>
                 )}

@@ -62,14 +62,15 @@ export async function Hero() {
             {siteConfig.tagline}
           </h1>
           <p className="max-w-xl text-lg text-white/80 sm:text-xl">
-            Vangard adalah komunitas calisthenics di {siteConfig.city}. Latihan
-            bareng, temukan spot terbaik, dan jadi bagian dari energi street
-            workout yang sesungguhnya.
+            Vangard adalah komunitas calisthenics di {siteConfig.city} untuk
+            siapa saja yang ingin mulai, berkembang, dan punya teman latihan.
+            Temukan spot terbaik, ikuti latihan rutin, dan rasakan serunya
+            street workout bersama komunitas.
           </p>
         </div>
 
         <div
-          className="flex animate-fade-up flex-col gap-4 sm:flex-row"
+          className="flex animate-fade-up flex-col items-start gap-4 sm:flex-row sm:items-center"
           style={{ animationDelay: "240ms" }}
         >
           <Button href="#join" size="lg" variant="primary">

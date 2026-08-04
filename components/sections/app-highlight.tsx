@@ -23,8 +23,8 @@ export function AppHighlight() {
             <SectionHeading
               align="left"
               eyebrow="Aplikasi Vangard"
-              title="Latihan Lebih Terarah dengan Aplikasi Vangard"
-              description="Satu aplikasi untuk panduan latihan, pelacakan lokasi spot, progress tracking, dan forum komunitas — semua dalam genggaman."
+              title="Semua yang Kamu Butuhkan untuk Latihan, Ada di Sini"
+              description="Mulai latihan lebih terarah dengan panduan gerakan, temukan spot latihan, pantau perkembanganmu, dan terhubung dengan komunitas dalam satu aplikasi."
               className="mx-0 [&_h2]:text-white [&_p]:text-white/70"
             />
           </Reveal>

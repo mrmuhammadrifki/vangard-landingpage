@@ -58,8 +58,8 @@ export function JoinForm() {
         <Reveal>
           <SectionHeading
             eyebrow="Gabung Komunitas"
-            title="Siap Latihan Bareng Vangard?"
-            description="Isi form di bawah, tim kami akan menghubungimu lewat WhatsApp."
+            title="Siap Jadi Bagian dari Vangard?"
+            description="Isi formulir di bawah dan tim kami akan menghubungimu melalui WhatsApp. Sampai ketemu di sesi latihan berikutnya."
           />
         </Reveal>
 
