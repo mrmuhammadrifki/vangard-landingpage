@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f5f5f5;
+  --foreground: #212121;
+
+  /* Vangard brand palette (matches vangard_apps AppColors) */
+  --brand-primary: #b71c1c;
+  --brand-primary-light: #e53935;
+  --brand-primary-dark: #7f0000;
+
+  --brand-secondary: #e65100;
+  --brand-secondary-light: #ff6d00;
+  --brand-secondary-dark: #bf360c;
+
+  --brand-gradient-start: #8b0000;
+  --brand-gradient-end: #1a1a2e;
+
+  --brand-surface: #ffffff;
+  --brand-surface-variant: #e0e0e0;
+
+  --brand-ink: #212121;
+  --brand-muted: #757575;
+  --brand-on-primary: #ffffff;
+
+  --brand-success: #388e3c;
+  --brand-warning: #f57c00;
+  --brand-error: #d32f2f;
+
+  --brand-dark: #121014;
+  --brand-dark-elevated: #1c181c;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --color-primary: var(--brand-primary);
+  --color-primary-light: var(--brand-primary-light);
+  --color-primary-dark: var(--brand-primary-dark);
+
+  --color-secondary: var(--brand-secondary);
+  --color-secondary-light: var(--brand-secondary-light);
+  --color-secondary-dark: var(--brand-secondary-dark);
+
+  --color-gradient-start: var(--brand-gradient-start);
+  --color-gradient-end: var(--brand-gradient-end);
+
+  --color-surface: var(--brand-surface);
+  --color-surface-variant: var(--brand-surface-variant);
+
+  --color-ink: var(--brand-ink);
+  --color-muted: var(--brand-muted);
+  --color-on-primary: var(--brand-on-primary);
+
+  --color-success: var(--brand-success);
+  --color-warning: var(--brand-warning);
+  --color-error: var(--brand-error);
+
+  --color-dark: var(--brand-dark);
+  --color-dark-elevated: var(--brand-dark-elevated);
+
+  --font-sans: var(--font-geist-mono);
+  --font-mono: var(--font-jetbrains-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+@utility bg-vangard-gradient {
+  background-image: linear-gradient(
+    135deg,
+    var(--color-gradient-start),
+    var(--color-gradient-end)
+  );
+}
+
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@utility animate-marquee-x {
+  animation: marquee-x 22s linear infinite;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@utility animate-fade-up {
+  animation: fade-up 0.8s ease-out both;
+}
+
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@utility animate-pop-in {
+  animation: pop-in 0.5s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-pop-in,
+  .animate-marquee-x {
+    animation: none !important;
+  }
+}
