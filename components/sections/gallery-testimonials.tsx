@@ -1,13 +1,12 @@
-import fs from "node:fs";
-import path from "node:path";
 import Image from "next/image";
-import { Dumbbell, Quote, Star } from "lucide-react";
+import { Quote, Star } from "lucide-react";
 import { Container } from "@/components/ui/container";
 import { Reveal } from "@/components/ui/reveal";
 import { Section } from "@/components/ui/section";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { cn } from "@/lib/cn";
 import { testimonials } from "@/lib/content";
+import { getGalleryPhotos } from "@/lib/firestore-data";
 
 const GALLERY_SLOTS = 5;
 
@@ -20,21 +19,18 @@ const TILE_SPAN = [
   "col-span-1 row-span-1",
 ];
 
-function getGalleryImages() {
-  const dir = path.join(process.cwd(), "public", "images", "gallery");
-  const files = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
-  const images = files
-    .filter((file) => /\.(jpe?g|png|webp)$/i.test(file))
-    .sort()
-    .slice(0, GALLERY_SLOTS);
+const fallbackGalleryImages = [
+  "/images/gallery/g1.jpeg",
+  "/images/gallery/g2.jpeg",
+  "/images/gallery/g3.jpeg",
+  "/images/gallery/g4.jpeg",
+  "/images/gallery/g5.jpeg",
+];
 
-  return Array.from({ length: GALLERY_SLOTS }, (_, i) =>
-    images[i] ? `/images/gallery/${images[i]}` : null
-  );
-}
-
-export function GalleryTestimonials() {
-  const galleryImages = getGalleryImages();
+export async function GalleryTestimonials() {
+  const photos = await getGalleryPhotos(GALLERY_SLOTS);
+  const galleryImages =
+    photos.length >= GALLERY_SLOTS ? photos : fallbackGalleryImages;
 
   return (
     <Section id="gallery" className="bg-surface">
@@ -48,41 +44,29 @@ export function GalleryTestimonials() {
             />
           </Reveal>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:auto-rows-[9rem] sm:gap-4 lg:auto-rows-[11rem]">
-            {galleryImages.map((src, i) =>
-              src ? (
-                <Reveal
-                  key={i}
-                  delay={i * 80}
-                  className={cn(
-                    "group relative aspect-square overflow-hidden rounded-2xl bg-surface-variant sm:aspect-auto",
-                    TILE_SPAN[i]
-                  )}
-                >
-                  <Image
-                    src={src}
-                    alt={`Kegiatan komunitas Vangard ${i + 1}`}
-                    fill
-                    quality={95}
-                    sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 50vw"
-                    className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <span className="absolute bottom-3 left-4 text-sm font-semibold text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                    Vangard Street Workout
-                  </span>
-                </Reveal>
-              ) : (
-                <div
-                  key={i}
-                  className={cn(
-                    "flex aspect-square items-center justify-center rounded-2xl border border-dashed border-surface-variant bg-vangard-gradient/10 sm:aspect-auto",
-                    TILE_SPAN[i]
-                  )}
-                >
-                  <Dumbbell className="h-6 w-6 text-muted" strokeWidth={1.5} />
-                </div>
-              )
-            )}
+            {galleryImages.map((src, i) => (
+              <Reveal
+                key={src}
+                delay={i * 80}
+                className={cn(
+                  "group relative aspect-square overflow-hidden rounded-2xl bg-surface-variant sm:aspect-auto",
+                  TILE_SPAN[i]
+                )}
+              >
+                <Image
+                  src={src}
+                  alt={`Kegiatan komunitas Vangard ${i + 1}`}
+                  fill
+                  quality={95}
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 50vw"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                <span className="absolute bottom-3 left-4 text-sm font-semibold text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+                  Vangard Street Workout
+                </span>
+              </Reveal>
+            ))}
           </div>
         </div>
 

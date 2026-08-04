@@ -76,6 +76,27 @@ export async function getFeaturedSpots(limit = 3): Promise<Spot[]> {
   }
 }
 
+export async function getGalleryPhotos(limit = 5): Promise<string[]> {
+  try {
+    const db = getAdminFirestore();
+    const snapshot = await db.collection("locations").get();
+
+    const urls = snapshot.docs
+      .filter((doc) => isVerifiedSpot(doc.data().status))
+      .flatMap((doc) => {
+        const data = doc.data();
+        if (Array.isArray(data.imageUrls)) return data.imageUrls as string[];
+        return data.imageUrl ? [data.imageUrl as string] : [];
+      })
+      .filter(Boolean);
+
+    return urls.slice(0, limit);
+  } catch (error) {
+    console.error("Failed to fetch gallery photos from Firestore:", error);
+    return [];
+  }
+}
+
 export async function getUpcomingSchedules(limit = 3): Promise<ScheduleItem[]> {
   try {
     const db = getAdminFirestore();
